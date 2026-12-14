@@ -38,3 +38,7 @@ FIX "theme-aurora" "$AURORA_PATH" find "$AURORA_PATH" -type f -name '*.template'
 #修改natmapt菜单位置
 NATMAPT_FILE="$PACKAGE_PATH/luci-app-natmapt/root/usr/share/luci/menu.d/luci-app-natmap.json"
 FIX "natmapt" "$NATMAPT_FILE" sed -i "s/network/services/g" "$NATMAPT_FILE"
+
+#修复usteer在libpcap 1.11.1+下的unused-result编译错误（openwrt/packages#31744）
+USTEER_FILE="$FEEDS_PATH/packages/net/usteer/Makefile"
+FIX "usteer" "$USTEER_FILE" sed -i '/cmake\.mk/a TARGET_CFLAGS += -Wno-unused-result' "$USTEER_FILE"
