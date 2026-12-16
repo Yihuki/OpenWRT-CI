@@ -42,3 +42,7 @@ FIX "natmapt" "$NATMAPT_FILE" sed -i "s/network/services/g" "$NATMAPT_FILE"
 #修复usteer在libpcap 1.11.1+下的unused-result编译错误（openwrt/packages#31744）
 USTEER_FILE="$FEEDS_PATH/packages/net/usteer/Makefile"
 FIX "usteer" "$USTEER_FILE" sed -i '/cmake\.mk/a TARGET_CFLAGS += -Wno-unused-result' "$USTEER_FILE"
+
+#修复ath11k移除kmod-ath依赖后丢失ATH_REG_DYNAMIC_USER_REG_HINTS导致无法切换国家码（REGULATORY_COUNTRY_PENDING）
+ATH_MK_FILE="$PACKAGE_PATH/kernel/mac80211/ath.mk"
+FIX "ath11k-reg-hints" "$ATH_MK_FILE" sed -i '/^config-\$(call config_package,ath11k) += ATH11K$/a ifdef CONFIG_PACKAGE_kmod-ath11k\n  config-y += ATH_REG_DYNAMIC_USER_REG_HINTS\nendif' "$ATH_MK_FILE"
