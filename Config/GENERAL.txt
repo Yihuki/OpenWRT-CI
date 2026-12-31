@@ -1,11 +1,30 @@
+#ACME
+CONFIG_PACKAGE_luci-app-acme=y
+CONFIG_PACKAGE_acme-acmesh-dnsapi=y
+#uhttpd luci package
+CONFIG_PACKAGE_luci-app-uhttpd=y
+#smartdns
+CONFIG_PACKAGE_luci-app-smartdns=y
+#haproxy
+CONFIG_PACKAGE_haproxy=y
+#usteer
+CONFIG_PACKAGE_luci-app-usteer=y
+#tinyfilemanager
+CONFIG_PACKAGE_luci-app-tinyfilemanager=y
+#Openvpn
+CONFIG_PACKAGE_luci-proto-openvpn=y
+CONFIG_PACKAGE_openvpn-openssl=y
+#NAT traversal
+CONFIG_PACKAGE_luci-app-natmap=y
 #科学插件调整
-CONFIG_PACKAGE_luci-app-homeproxy=y
+CONFIG_PACKAGE_sing-box=y
+# CONFIG_SING_BOX_BUILD_ECH is not set
+# CONFIG_SING_BOX_BUILD_REALITY_SERVER is not set
 #增加插件
 CONFIG_PACKAGE_luci-app-autoreboot=y
-CONFIG_PACKAGE_luci-app-gecoosac=y
+CONFIG_PACKAGE_luci-app-netspeedtest=y
 CONFIG_PACKAGE_luci-app-diskmanager=y
-CONFIG_PACKAGE_luci-app-natmapt=y
-CONFIG_PACKAGE_luci-app-samba4=y
+#CONFIG_PACKAGE_luci-app-natmapt=y
 CONFIG_PACKAGE_luci-app-upnp=y
 CONFIG_PACKAGE_luci-app-wolultra=y
 #删除插件
